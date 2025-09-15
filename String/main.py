@@ -1,0 +1,15 @@
+def canBeTypedWords(text: str, brokenLetters: str) -> int:
+    broken = set(brokenLetters)
+    def can(word):
+        for c in word:
+            if c in broken:
+                return False
+        return True 
+    
+    count = 0
+    for word in text.split(" "):
+        if can(word):
+            count += 1
+    return count
+
+print(canBeTypedWords("hello world", "ed"))
